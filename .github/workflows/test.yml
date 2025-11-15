@@ -1,0 +1,17 @@
+name: Reproduce appium-mcp Issue
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - name: Run appium-mcp
+        run: |-
+          npx -y appium-mcp@1.1.6
